@@ -119,6 +119,14 @@
             offsetX: <input type="number" name="shadowOffsetX" bind:value={options.shadowOffsetX} min="-4096" max="4096"><br>
             offsetY: <input type="number" name="shadowOffsetY" bind:value={options.shadowOffsetY} min="-4096" max="4096">
         </details>
+        <details>
+            <summary>Distribution</summary>
+            location: 
+            <select>
+                <option>uniform</option>
+                <option>normal</option>
+            </select>
+        </details>
     </form>
 </SideBarRight>
 
