@@ -4,6 +4,7 @@ import { randlist } from './lib/randlist';
 import { constlist } from './lib/constlist';
 import { stack } from './lib/stack';
 import { randomColor } from './lib/randomColor';
+import { normalDist } from './lib/normalDist';
 import { parseColor } from './lib/parseColor';
 import { offset } from './lib/offset';
 
@@ -29,6 +30,15 @@ export class RandomConvex {
     }
   }
 
+  _generateXY = (form: 'normal' | 'uniform', zoom: number, width: number, height: number) => {
+    switch (form) {
+      case 'normal':
+        return normalDist(0, width, 0, height);
+      case 'uniform':
+        return [randomInt(0, width / zoom), randomInt(0, height / zoom)]
+    }
+  }
+
   /**
    * generate random convexes
    * @param canvas 
@@ -44,6 +54,7 @@ export class RandomConvex {
       const Height = options.perfectCircle ? Width: randomInt(options.minSize, options.maxSize)
       const nPoints = options.polygonCorners
       const points = this._createPolyPoints(nPoints, 0, 0, Width, Height, options.symmetry)
+      const [x, y] = this._generateXY(options.locDistribution, zoom, canvas.getWidth(), canvas.getHeight());
       const rect = new fabric.Polygon(points, {
         width: Width,
         height: Height,
@@ -56,8 +67,8 @@ export class RandomConvex {
         opacity: options.opacity / 100,
         originX: 'center',
         originY: 'center',
-        left: randomInt(0, canvas.getWidth() / zoom - Width/ 2),
-        top: randomInt(0, canvas.getHeight() / zoom - Height / 2),
+        left: x,
+        top: y,
         angle: options.randomRotate ? randomInt(0, 360) : 0,
         evented: options.editable,
         selectable: options.editable
@@ -200,6 +211,7 @@ export class RandomConvexOptions {
     shadowColorSameAsFill = $state(false)
     shadowOffsetX = $state(5)
     shadowOffsetY = $state(5)
+    locDistribution: 'normal' | 'uniform' = $state('uniform')
 
     constructor (params?: Partial<RandomConvexOptions>) {
       if (params) {
